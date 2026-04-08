@@ -1,16 +1,16 @@
-import javax.swing.*;
-//import javax.swing.border.Border;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
-//import java.awt.event.ActionEvent;
 import java.util.ArrayList;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 
 
 public class App {
 
-    public static final int APP_WIDTH = 500;
+
+    
+    public static final int APP_WIDTH = 550;
     public static final int APP_HEIGHT = 700;
-    public static final String USERNAME = "Andrew";
+    public static final String USERNAME = "User";
 
     public static void main(String[] args) throws Exception {
 
@@ -30,27 +30,56 @@ public class App {
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
         buttonPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
 
+
+        JButton homePageButton = new JButton("Home");
         JButton expensePageButton = new JButton("Expenses");
         JButton graphPageButton = new JButton("Graphs");
         JButton investmentPageButton = new JButton("Investments");
-        JButton settingsPageButton = new JButton("Settings");
+        JButton subscriptionsPageButton = new JButton("Subscriptions");
 
+        buttonPanel.add(homePageButton);
         buttonPanel.add(expensePageButton);
         buttonPanel.add(graphPageButton);
         buttonPanel.add(investmentPageButton);
-        buttonPanel.add(settingsPageButton);
-
+        buttonPanel.add(subscriptionsPageButton);
+        
         // Card Layout - allows us to switch tabs (panels) easily with JSwing
 
         CardLayout cardLayout = new CardLayout();
         JPanel cardLayoutPanel = new JPanel(cardLayout);
 
+        // ------------- //
+        // Homepage Tab
+        // ------------- //
+
+
+        JPanel homepagePanel = new JPanel();
+        JLabel homepageLabel = new JLabel();
+
+        homepagePanel.add(homepageLabel);
+
+        homepagePanel.setLayout(new GridBagLayout());
+        GridBagConstraints homepagePanelLayout = new GridBagConstraints();
+        JButton settingsButton = new JButton("Settings");
+
+        homepagePanelLayout.gridx = 1;
+        homepagePanelLayout.gridy = 6;
+
+        settingsButton.setBounds(200,500,100,50);
+        homepagePanel.add(settingsButton);
+        
+
+
+
         // -------------- //
         // Expenses Tab
         // -------------- //
 
+
         JPanel expensesPanel = new JPanel();
         expensesPanel.setBackground(Color.pink);
+
+
 
         // Layout Setup
         expensesPanel.setLayout(new GridBagLayout());
@@ -232,6 +261,7 @@ public class App {
 
         });
 
+
         // ---------------------- //
         // View All Expenses Tab
         // ---------------------- //
@@ -258,12 +288,13 @@ public class App {
         investmentsPanel.add(investmentsLabel);
 
         // ------------- //
-        // Settings Tab
+        // Subcriptions Tab
         // ------------- //
         JPanel settingsPanel = new JPanel();
-        JLabel settingsLabel = new JLabel("Settings Tab");
+        JLabel settingsLabel = new JLabel("Subsciptions Tab");
 
         settingsPanel.add(settingsLabel);
+
 
 
 
@@ -273,6 +304,7 @@ public class App {
         cardLayoutPanel.add(graphsPanel, "GRAPHS PANEL");
         cardLayoutPanel.add(investmentsPanel, "INVESTMENTS PANEL");
         cardLayoutPanel.add(settingsPanel, "SETTINGS PANEL");
+        cardLayoutPanel.add(homepagePanel, "HOMEPAGE PANEL");
         
 
         // ---------------------
@@ -284,7 +316,8 @@ public class App {
         viewAllExpensesButton.addActionListener(e -> cardLayout.show(cardLayoutPanel, "ALL EXPENSES PANEL"));
         graphPageButton.addActionListener(e -> cardLayout.show(cardLayoutPanel, "GRAPHS PANEL"));
         investmentPageButton.addActionListener(e -> cardLayout.show(cardLayoutPanel, "INVESTMENTS PANEL"));
-        settingsPageButton.addActionListener(e -> cardLayout.show(cardLayoutPanel, "SETTINGS PANEL"));
+        subscriptionsPageButton.addActionListener(e -> cardLayout.show(cardLayoutPanel, "SUBSCRIPTIONS PANEL"));
+        homePageButton.addActionListener(e -> cardLayout.show(cardLayoutPanel, "HOMEPAGE PANEL"));
 
         // Adds components to our Frame
 
